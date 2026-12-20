@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favyon · Cart</title>
+
+    <!-- Bootstrap 5.3.9 + Font Awesome 6.7.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --favyon-burgundy: #b00e4f;
+            --favyon-burgundy-dark: #8b0a3c;
+            --favyon-pink: #e55b7b;
+            --favyon-pink-soft: #f7d9e0;
+            --favyon-gold: #d4af37;
+            --favyon-cream: #fdf8f5;
+            --favyon-dark: #2c1a1e;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--favyon-cream);
+            color: var(--favyon-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .text-brand {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .text-gold {
+            color: var(--favyon-gold) !important;
+        }
+
+        .bg-brand {
+            background-color: var(--favyon-burgundy) !important;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background-color: white !important;
+            border-top: 4px solid var(--favyon-burgundy) !important;
+            box-shadow: 0 10px 30px -10px rgba(176, 14, 79, 0.15);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar-brand img {
+            height: 52px;
+            width: auto;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--favyon-dark) !important;
+            padding: 0.5rem 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link i {
+            color: var(--favyon-burgundy);
+            margin-right: 6px;
+            width: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .btn-account-main {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 40px 0 0 40px;
+        }
+
+        .btn-account-main:hover {
+            background-color: var(--favyon-burgundy-dark);
+            color: white;
+        }
+
+        .btn-account-split {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 40px 40px 0;
+            padding: 0.45rem 0.75rem;
+            color: white;
+        }
+
+        .btn-account-split:hover {
+            background-color: var(--favyon-burgundy-dark);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: white;
+            border-top: 1px solid rgba(176, 14, 79, 0.12);
+        }
+
+        footer a {
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--favyon-pink-soft);
+            color: var(--favyon-burgundy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--favyon-burgundy);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem 0;
+                border-radius: 0 0 24px 24px;
+                margin-top: 0.5rem;
+                box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.08);
+            }
+
+            .btn-group.mt-2 {
+                margin-top: 0.75rem !important;
+                display: inline-flex;
+            }
+        }
+
+        /* ========== CART PAGE ========== */
+        .page-hero {
+            background: linear-gradient(135deg, #8b0a3c 0%, #b00e4f 50%, #d43b6b 100%);
+            border-radius: 0 0 40px 40px;
+            padding: 3rem 0 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: "✦";
+            position: absolute;
+            right: 6%;
+            bottom: 5%;
+            font-size: 9rem;
+            color: rgba(212, 175, 55, 0.12);
+            font-family: serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .page-hero h1 {
+            font-weight: 700;
+            font-size: 2.6rem;
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--favyon-gold);
+            border-radius: 4px;
+            margin: 1.1rem 0;
+        }
+
+        /* Cart items */
+        .cart-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid rgba(176, 14, 79, 0.08);
+            box-shadow: 0 12px 30px -12px rgba(176, 14, 79, 0.12);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(176, 14, 79, 0.08);
+            transition: background 0.2s ease;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item:hover {
+            background: #fefafb;
+        }
+
+        .cart-thumb {
+            width: 90px;
+            height: 90px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #fceef2, #f8e2e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-thumb i {
+            font-size: 2.2rem;
+            color: var(--favyon-burgundy);
+            opacity: 0.75;
+        }
+
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-category {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--favyon-pink);
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid #e8dce0;
+            border-radius: 40px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .qty-btn {
+            border: none;
+            background: transparent;
+            color: var(--favyon-burgundy);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: background 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--favyon-pink-soft);
+        }
+
+        .qty-value {
+            min-width: 34px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn {
+            border: none;
+            background: transparent;
+            color: #b0a0a4;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .remove-btn:hover {
+            color: var(--favyon-burgundy);
+        }
+
+        .cart-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--favyon-burgundy);
+        }
+
+        .cart-price-old {
+            font-size: 0.8rem;
+            color: #b0a0a4;
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        /* Summary card */
+        .summary-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid rgba(176, 14, 79, 0.08);
+            box-shadow: 0 12px 30px -12px rgba(176, 14, 79, 0.12);
+            padding: 1.75rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            padding: 0.45rem 0;
+        }
+
+        .summary-row.total {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--favyon-burgundy);
+            padding-top: 0.9rem;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: rgba(176, 14, 79, 0.12);
+            margin: 0.75rem 0;
+        }
+
+        .promo-input .form-control {
+            border-radius: 40px 0 0 40px;
+            border: 1.5px solid #e8dce0;
+            border-right: none;
+            padding: 0.6rem 1rem;
+            font-size: 0.88rem;
+        }
+
+        .promo-input .form-control:focus {
+            border-color: var(--favyon-burgundy);
+            box-shadow: none;
+        }
+
+        .promo-input .btn {
+            border-radius: 0 40px 40px 0;
+            border: 1.5px solid var(--favyon-burgundy);
+            background: var(--favyon-burgundy);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0 1.1rem;
+        }
+
+        .promo-input .btn:hover {
+            background: var(--favyon-pink);
+            border-color: var(--favyon-pink);
+        }
+
+        .btn-brand {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+            color: white;
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus {
+            background-color: var(--favyon-pink);
+            border-color: var(--favyon-pink);
+            color: white;
+        }
+
+        .btn-outline-brand {
+            border-color: var(--favyon-burgundy);
+            color: var(--favyon-burgundy);
+            background: transparent;
+        }
+
+        .btn-outline-brand:hover {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+            color: white;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3.5rem 1rem;
+        }
+
+        .empty-cart i {
+            font-size: 3.5rem;
+            color: var(--favyon-pink);
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+
+        .secure-note {
+            font-size: 0.75rem;
+            color: #9a8a8e;
+        }
+
+        .coupon-msg {
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        @media (max-width: 575px) {
+            .page-hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .cart-thumb {
+                width: 68px;
+                height: 68px;
+            }
+
+            .cart-thumb i {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="images/logo.png" alt="Favyon logo" width="120">
+                <span class="d-none d-md-inline fst-italic small text-brand" style="letter-spacing: 0.5px;">
+                    beauty &amp; skincare
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#favyonNav"
+                aria-controls="favyonNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="favyonNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link"><i class="fa-solid fa-grip"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fa-solid fa-bag-shopping"></i> Cart
+                            <span class="badge rounded-pill bg-brand ms-1">3</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown ms-lg-2">
+                        <div class="btn-group mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-sm btn-account-main">
+                                <i class="fa-solid fa-user-circle me-1"></i> Account
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm btn-account-split dropdown-toggle dropdown-toggle-split"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">Toggle Dropdown</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4">
+                                <li><a class="dropdown-item" href="login.html"><i
+                                            class="fa-regular fa-circle-user me-2"></i>Login</a></li>
+                                <li><a class="dropdown-item" href="register.html"><i
+                                            class="fa-regular fa-pen-to-square me-2"></i>Register</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         CART PAGE CONTENT
+    ============================================================ -->
+
+    <!-- Page hero -->
+    <section class="page-hero text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2 mb-3 fw-normal">
+                        <i class="fa-solid fa-bag-shopping me-1 text-gold"></i> Your bag
+                    </span>
+                    <h1 class="mb-3">Shopping <span class="text-gold">cart</span></h1>
+                    <div class="hero-divider"></div>
+                    <p class="lead mb-0" style="max-width: 600px; opacity: 0.92;">
+                        Almost there! Review your picks and check out whenever you're ready.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart content -->
+    <section class="container my-5 py-2">
+        <div class="row g-4">
+
+            <!-- ===== Cart items column ===== -->
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">
+                        Your items <span class="text-brand" id="itemCount">(3)</span>
+                    </h5>
+                    <a href="products.html" class="text-brand small text-decoration-none fw-medium">
+                        <i class="fa-solid fa-plus me-1"></i>Continue shopping
+                    </a>
+                </div>
+
+                <div class="cart-card" id="cartList">
+
+                    <!-- Item 1 -->
+                    <div class="cart-item d-flex flex-column flex-sm-row align-items-sm-center gap-3" data-price="24"
+                        data-qty="1">
+                        <div class="cart-thumb">
+                            <i class="fa-solid fa-pump-soap"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="cart-category">Cleanser</div>
+                            <div class="cart-title">Rose Petal Gel Cleanser</div>
+                            <div class="small text-muted">Gentle daily wash with damask rose</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 ms-sm-auto">
+                            <div class="qty-control">
+                                <button class="qty-btn qty-minus" aria-label="Decrease quantity">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="qty-value">1</span>
+                                <button class="qty-btn qty-plus" aria-label="Increase quantity">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="text-end" style="min-width: 80px;">
+                                <div class="cart-price item-total">$24</div>
+                                <div class="cart-price-old">$30</div>
+                            </div>
+                            <button class="remove-btn" aria-label="Remove item">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="cart-item d-flex flex-column flex-sm-row align-items-sm-center gap-3" data-price="38"
+                        data-qty="1">
+                        <div class="cart-thumb">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="cart-category">Serum</div>
+                            <div class="cart-title">Glow Vitamin C Serum</div>
+                            <div class="small text-muted">Brightening 15% vitamin C</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 ms-sm-auto">
+                            <div class="qty-control">
+                                <button class="qty-btn qty-minus" aria-label="Decrease quantity">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="qty-value">1</span>
+                                <button class="qty-btn qty-plus" aria-label="Increase quantity">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="text-end" style="min-width: 80px;">
+                                <div class="cart-price item-total">$38</div>
+                            </div>
+                            <button class="remove-btn" aria-label="Remove item">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="cart-item d-flex flex-column flex-sm-row align-items-sm-center gap-3" data-price="32"
+                        data-qty="1">
+                        <div class="cart-thumb">
+                            <i class="fa-solid fa-jar"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="cart-category">Moisturizer</div>
+                            <div class="cart-title">Velvet Cream Moisturizer</div>
+                            <div class="small text-muted">Rich ceramide cream for overnight repair</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 ms-sm-auto">
+                            <div class="qty-control">
+                                <button class="qty-btn qty-minus" aria-label="Decrease quantity">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="qty-value">1</span>
+                                <button class="qty-btn qty-plus" aria-label="Increase quantity">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="text-end" style="min-width: 80px;">
+                                <div class="cart-price item-total">$32</div>
+                                <div class="cart-price-old">$40</div>
+                            </div>
+                            <button class="remove-btn" aria-label="Remove item">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Empty cart message (hidden) -->
+                <div class="cart-card empty-cart d-none" id="emptyCart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <h5 class="fw-semibold">Your cart is empty</h5>
+                    <p class="text-muted small mb-3">Looks like you haven't added anything yet.</p>
+                    <a href="products.html" class="btn btn-brand rounded-pill px-4">
+                        <i class="fa-solid fa-grip me-2"></i>Browse products
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== Summary column ===== -->
+            <div class="col-lg-4">
+                <div class="summary-card">
+                    <h5 class="fw-bold mb-3">Order summary</h5>
+
+                    <div class="summary-row">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-semibold" id="subtotal">$94</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-muted">Shipping</span>
+                        <span class="fw-semibold text-success">Free</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="text-muted">Discount</span>
+                        <span class="fw-semibold text-success" id="discount">–$0</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="grandTotal">$94</span>
+                    </div>
+
+                    <!-- Promo code -->
+                    <div class="mt-3">
+                        <label class="small fw-medium mb-1">Promo code</label>
+                        <div class="input-group promo-input">
+                            <input type="text" class="form-control" id="promoInput"
+                                placeholder="Enter code (try FAVYON15)">
+                            <button class="btn" type="button" id="applyPromo">Apply</button>
+                        </div>
+                        <div class="coupon-msg text-success" id="couponSuccess">
+                            <i class="fa-solid fa-circle-check me-1"></i>15% discount applied!
+                        </div>
+                        <div class="coupon-msg text-danger" id="couponError">
+                            <i class="fa-solid fa-circle-exclamation me-1"></i>Invalid promo code.
+                        </div>
+                    </div>
+
+                    <button class="btn btn-brand w-100 rounded-pill py-2 mt-4 fw-semibold">
+                        <i class="fa-solid fa-lock me-2"></i>Proceed to checkout
+                    </button>
+
+                    <div class="text-center secure-note mt-3">
+                        <i class="fa-solid fa-shield-halved me-1"></i>Secure checkout · 30-day returns
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <img src="images/logo.png" alt="Favyon" width="140" class="mb-3">
+                    <p class="text-muted small mb-3" style="max-width: 280px;">
+                        Beauty &amp; Skincare | Delivered with Care.<br>
+                        Curated products that celebrate your natural glow.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Pinterest"><i
+                                class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Explore</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Home</a></li>
+                        <li class="mb-2"><a href="#about" class="text-decoration-none text-dark">About</a></li>
+                        <li class="mb-2"><a href="#products" class="text-decoration-none text-dark">Products</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">FAQs</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Shipping &amp; Returns</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Track your order</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Get in touch</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-brand"></i>hello@favyon.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-brand"></i>+1 (555) 012-3456</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-brand"></i>123 Beauty Lane, NY
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(176, 14, 79, 0.12);">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <p class="small text-muted mb-0">© 2025 Favyon. All rights reserved.</p>
+                <div class="d-flex gap-3 small">
+                    <a href="#" class="text-decoration-none text-muted">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    <a href="#" class="text-decoration-none text-muted">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+
+    <!-- Cart interactions -->
+    <script>
+        (function () {
+            const cartList = document.getElementById('cartList');
+            const emptyCart = document.getElementById('emptyCart');
+            const itemCountEl = document.getElementById('itemCount');
+            const subtotalEl = document.getElementById('subtotal');
+            const discountEl = document.getElementById('discount');
+            const grandTotalEl = document.getElementById('grandTotal');
+            const promoInput = document.getElementById('promoInput');
+            const applyPromoBtn = document.getElementById('applyPromo');
+            const couponSuccess = document.getElementById('couponSuccess');
+            const couponError = document.getElementById('couponError');
+
+            let discountRate = 0; // 0 or 0.15
+
+            function updateTotals() {
+                const items = Array.from(cartList.querySelectorAll('.cart-item'));
+                let subtotal = 0;
+                let count = 0;
+
+                items.forEach(item => {
+                    const price = parseFloat(item.dataset.price);
+                    const qty = parseInt(item.dataset.qty, 10);
+                    const total = price * qty;
+
+                    subtotal += total;
+                    count += qty;
+
+                    item.querySelector('.qty-value').textContent = qty;
+                    item.querySelector('.item-total').textContent = '$' + total;
+                });
+
+                const discount = subtotal * discountRate;
+                const grandTotal = subtotal - discount;
+
+                subtotalEl.textContent = '$' + subtotal;
+                discountEl.textContent = '–$' + discount.toFixed(0);
+                grandTotalEl.textContent = '$' + grandTotal.toFixed(0);
+                itemCountEl.textContent = '(' + count + ')';
+
+                // Empty state
+                if (items.length === 0) {
+                    cartList.classList.add('d-none');
+                    emptyCart.classList.remove('d-none');
+                } else {
+                    cartList.classList.remove('d-none');
+                    emptyCart.classList.add('d-none');
+                }
+            }
+
+            // Quantity buttons
+            cartList.addEventListener('click', function (e) {
+                const plus = e.target.closest('.qty-plus');
+                const minus = e.target.closest('.qty-minus');
+                const remove = e.target.closest('.remove-btn');
+
+                if (plus) {
+                    const item = plus.closest('.cart-item');
+                    item.dataset.qty = parseInt(item.dataset.qty, 10) + 1;
+                    updateTotals();
+                }
+
+                if (minus) {
+                    const item = minus.closest('.cart-item');
+                    const qty = parseInt(item.dataset.qty, 10);
+                    if (qty > 1) {
+                        item.dataset.qty = qty - 1;
+                        updateTotals();
+                    }
+                }
+
+                if (remove) {
+                    const item = remove.closest('.cart-item');
+                    item.remove();
+                    updateTotals();
+                }
+            });
+
+            // Promo code
+            applyPromoBtn.addEventListener('click', function () {
+                const code = promoInput.value.trim().toUpperCase();
+                couponSuccess.style.display = 'none';
+                couponError.style.display = 'none';
+
+                if (code === 'FAVYON15') {
+                    discountRate = 0.15;
+                    couponSuccess.style.display = 'block';
+                    updateTotals();
+                } else if (code === '') {
+                    couponError.textContent = 'Please enter a promo code.';
+                    couponError.style.display = 'block';
+                } else {
+                    discountRate = 0;
+                    couponError.style.display = 'block';
+                    updateTotals();
+                }
+            });
+
+            // Initialize
+            updateTotals();
+        })();
+    </script>
+</body>
+
+</html>

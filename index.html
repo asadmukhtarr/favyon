@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favyon · Beauty & Skincare</title>
+    <!-- Bootstrap 5.3.9 + Font Awesome 6.7.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- Google Fonts for a refined look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Favyon brand palette – extracted from logo */
+            --favyon-burgundy: #b00e4f;
+            --favyon-burgundy-dark: #8b0a3c;
+            --favyon-pink: #e55b7b;
+            --favyon-pink-soft: #f7d9e0;
+            --favyon-gold: #d4af37;
+            --favyon-cream: #fdf8f5;
+            --favyon-dark: #2c1a1e;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--favyon-cream);
+            color: var(--favyon-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* ========== UTILITIES ========== */
+        .text-brand {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .text-gold {
+            color: var(--favyon-gold) !important;
+        }
+
+        .bg-brand {
+            background-color: var(--favyon-burgundy) !important;
+        }
+
+        .bg-brand-soft {
+            background-color: var(--favyon-pink-soft) !important;
+        }
+
+        .border-brand {
+            border-color: var(--favyon-burgundy) !important;
+        }
+
+        .btn-brand {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+            color: white;
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus {
+            background-color: var(--favyon-pink);
+            border-color: var(--favyon-pink);
+            color: white;
+        }
+
+        .btn-outline-brand {
+            border-color: var(--favyon-burgundy);
+            color: var(--favyon-burgundy);
+            background: transparent;
+        }
+
+        .btn-outline-brand:hover {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+            color: white;
+        }
+
+        .rounded-4 {
+            border-radius: 1.5rem !important;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background-color: white !important;
+            border-top: 4px solid var(--favyon-burgundy) !important;
+            box-shadow: 0 10px 30px -10px rgba(176, 14, 79, 0.15);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar-brand img {
+            height: 52px;
+            width: auto;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--favyon-dark) !important;
+            padding: 0.5rem 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link i {
+            color: var(--favyon-burgundy);
+            margin-right: 6px;
+            width: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .btn-account-main {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 40px 0 0 40px;
+        }
+
+        .btn-account-main:hover {
+            background-color: var(--favyon-burgundy-dark);
+            color: white;
+        }
+
+        .btn-account-split {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 40px 40px 0;
+            padding: 0.45rem 0.75rem;
+            color: white;
+        }
+
+        .btn-account-split:hover {
+            background-color: var(--favyon-burgundy-dark);
+        }
+
+        /* ========== HERO ========== */
+        .hero-section {
+            background: linear-gradient(135deg, #8b0a3c 0%, #b00e4f 50%, #d43b6b 100%);
+            border-radius: 0 0 40px 40px;
+            padding: 4.5rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -150px;
+            border-radius: 50%;
+        }
+
+        .hero-section::after {
+            content: "✦";
+            position: absolute;
+            right: 6%;
+            bottom: 5%;
+            font-size: 11rem;
+            color: rgba(212, 175, 55, 0.12);
+            font-family: serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .hero-section h1 {
+            font-weight: 700;
+            font-size: 3.2rem;
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--favyon-gold);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .hero-stats {
+            border-left: 2px solid rgba(255, 255, 255, 0.25);
+            padding-left: 1.25rem;
+        }
+
+        /* ========== FEATURE CARDS ========== */
+        .feature-card {
+            background: white;
+            border: none;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 12px 30px -12px rgba(176, 14, 79, 0.12);
+            height: 100%;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 40px -16px rgba(176, 14, 79, 0.25);
+            border-bottom-color: var(--favyon-burgundy);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--favyon-pink-soft);
+            border-radius: 50%;
+            font-size: 1.75rem;
+            color: var(--favyon-burgundy);
+            margin-bottom: 1.25rem;
+        }
+
+        /* ========== PRODUCT CAROUSEL ========== */
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(176, 14, 79, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 45px -18px rgba(176, 14, 79, 0.3);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            background: linear-gradient(145deg, #fceef2, #f8e2e8);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img-wrap i {
+            font-size: 5rem;
+            color: var(--favyon-burgundy);
+            opacity: 0.7;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img-wrap i {
+            transform: scale(1.15) rotate(-6deg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--favyon-burgundy);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+        }
+
+        .product-badge.gold {
+            background: var(--favyon-gold);
+            color: var(--favyon-dark);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--favyon-burgundy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .wishlist-btn:hover {
+            background: var(--favyon-burgundy);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .product-body {
+            padding: 1.25rem 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--favyon-pink);
+            margin-bottom: 0.35rem;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: var(--favyon-dark);
+        }
+
+        .product-desc {
+            font-size: 0.82rem;
+            color: #7a6a6e;
+            margin-bottom: 0.9rem;
+            flex: 1;
+        }
+
+        .product-rating {
+            color: var(--favyon-gold);
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-rating span {
+            color: #9a8a8e;
+            margin-left: 0.35rem;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--favyon-burgundy);
+        }
+
+        .product-price-old {
+            font-size: 0.85rem;
+            color: #b0a0a4;
+            text-decoration: line-through;
+            margin-left: 0.4rem;
+            font-weight: 400;
+        }
+
+        /* Carousel controls – restyled */
+        #productCarousel .carousel-control-prev,
+        #productCarousel .carousel-control-next {
+            width: 46px;
+            height: 46px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 1;
+            box-shadow: 0 8px 20px -8px rgba(176, 14, 79, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        #productCarousel .carousel-control-prev {
+            left: -12px;
+        }
+
+        #productCarousel .carousel-control-next {
+            right: -12px;
+        }
+
+        #productCarousel .carousel-control-prev:hover,
+        #productCarousel .carousel-control-next:hover {
+            background: var(--favyon-burgundy);
+        }
+
+        #productCarousel .carousel-control-prev-icon,
+        #productCarousel .carousel-control-next-icon {
+            filter: invert(1) sepia(1) saturate(20) hue-rotate(310deg);
+            width: 1rem;
+            height: 1rem;
+        }
+
+        #productCarousel .carousel-control-prev:hover .carousel-control-prev-icon,
+        #productCarousel .carousel-control-next:hover .carousel-control-next-icon {
+            filter: invert(1) brightness(2);
+        }
+
+        #productCarousel .carousel-indicators {
+            bottom: -3.5rem;
+        }
+
+        #productCarousel .carousel-indicators [data-bs-target] {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--favyon-pink);
+            border: none;
+            opacity: 0.35;
+            margin: 0 5px;
+            transition: all 0.2s ease;
+        }
+
+        #productCarousel .carousel-indicators .active {
+            opacity: 1;
+            background-color: var(--favyon-burgundy);
+            width: 28px;
+            border-radius: 40px;
+        }
+
+        /* ========== PROMO BANNER ========== */
+        .promo-banner {
+            background: linear-gradient(120deg, var(--favyon-burgundy), #d43b6b);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent 70%);
+            right: -80px;
+            top: -100px;
+            border-radius: 50%;
+        }
+
+        /* ========== NEWSLETTER ========== */
+        .newsletter {
+            background: white;
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 40px -18px rgba(176, 14, 79, 0.2);
+            border: 1px solid rgba(176, 14, 79, 0.06);
+        }
+
+        .newsletter .form-control {
+            border-radius: 40px;
+            border: 1.5px solid #e8dce0;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        .newsletter .form-control:focus {
+            border-color: var(--favyon-burgundy);
+            box-shadow: 0 0 0 3px rgba(176, 14, 79, 0.1);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: white;
+            border-top: 1px solid rgba(176, 14, 79, 0.12);
+        }
+
+        footer a {
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--favyon-pink-soft);
+            color: var(--favyon-burgundy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--favyon-burgundy);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ========== SECTION HEADINGS ========== */
+        .section-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--favyon-pink);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: var(--favyon-dark);
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--favyon-gold);
+            border-radius: 3px;
+            margin: 0.9rem auto 0;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem 0;
+                border-radius: 0 0 24px 24px;
+                margin-top: 0.5rem;
+                box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.08);
+            }
+
+            .btn-group.mt-2 {
+                margin-top: 0.75rem !important;
+                display: inline-flex;
+            }
+
+            .hero-section h1 {
+                font-size: 2.4rem;
+            }
+
+            #productCarousel .carousel-control-prev {
+                left: 0;
+            }
+
+            #productCarousel .carousel-control-next {
+                right: 0;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .hero-section {
+                padding: 3rem 0 3.5rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .promo-banner {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="images/logo.png" alt="Favyon logo" width="120">
+                <span class="d-none d-md-inline fst-italic small text-brand" style="letter-spacing: 0.5px;">
+                    beauty &amp; skincare
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#favyonNav"
+                aria-controls="favyonNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="favyonNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link"><i class="fa-solid fa-grip"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fa-solid fa-bag-shopping"></i> Cart
+                            <span class="badge rounded-pill bg-brand ms-1">3</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown ms-lg-2">
+                        <div class="btn-group mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-sm btn-account-main">
+                                <i class="fa-solid fa-user-circle me-1"></i> Account
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm btn-account-split dropdown-toggle dropdown-toggle-split"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">Toggle Dropdown</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4">
+                                <li><a class="dropdown-item" href="login.html"><i
+                                            class="fa-regular fa-circle-user me-2"></i>Login</a></li>
+                                <li><a class="dropdown-item" href="register.html"><i
+                                            class="fa-regular fa-pen-to-square me-2"></i>Register</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section class="hero-section text-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2 mb-3 fw-normal">
+                        <i class="fa-solid fa-sparkles me-1 text-gold"></i> New season · 2025
+                    </span>
+                    <h1 class="mb-3">
+                        Beauty that feels<br>
+                        like <span class="text-gold">self-care</span>
+                    </h1>
+                    <div class="hero-divider"></div>
+                    <p class="lead mb-4" style="max-width: 540px; opacity: 0.92;">
+                        Curated skincare and cosmetics — delivered with care, crafted for your
+                        natural glow. Because you deserve a little luxury every single day.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#products" class="btn btn-light btn-lg px-4 rounded-pill fw-semibold text-brand">
+                            <i class="fa-solid fa-bag-shopping me-2"></i>Shop the collection
+                        </a>
+                        <a href="#about" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                            <i class="fa-regular fa-heart me-2"></i>Our story
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10 text-center">
+                                <div class="h3 fw-bold mb-0 text-gold">12k+</div>
+                                <div class="small opacity-75">Happy customers</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10 text-center">
+                                <div class="h3 fw-bold mb-0 text-gold">4.9★</div>
+                                <div class="small opacity-75">Average rating</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10 text-center">
+                                <div class="h3 fw-bold mb-0 text-gold">100%</div>
+                                <div class="small opacity-75">Cruelty-free</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-4 bg-white bg-opacity-10 text-center">
+                                <div class="h3 fw-bold mb-0 text-gold">24h</div>
+                                <div class="small opacity-75">Fast dispatch</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURES / ABOUT
+    ============================================================ -->
+    <section id="about" class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <div class="section-eyebrow">Why Favyon</div>
+            <h2 class="section-title mt-2">Care in every detail</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <h5 class="fw-semibold">Clean &amp; Kind</h5>
+                    <p class="text-muted small mb-0">
+                        Dermatologist-tested formulas with gentle botanicals — free from harsh sulfates
+                        and parabens.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h5 class="fw-semibold">Delivered with Care</h5>
+                    <p class="text-muted small mb-0">
+                        Carbon-neutral shipping, recyclable packaging, and a handwritten note in
+                        every parcel.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h5 class="fw-semibold">Luxury, Redefined</h5>
+                    <p class="text-muted small mb-0">
+                        High-performance ingredients, refined textures, and timeless elegance — at
+                        a price that feels fair.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PRODUCT CAROUSEL
+    ============================================================ -->
+    <section id="products" class="container py-5">
+        <div class="text-center mb-5">
+            <div class="section-eyebrow">Bestsellers</div>
+            <h2 class="section-title mt-2">Loved by thousands</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <!-- CAROUSEL: 3 slides, each with 4 products (12 samples total) -->
+        <div id="productCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+            <div class="carousel-inner pb-2">
+
+                <!-- ===== SLIDE 1 ===== -->
+                <div class="carousel-item active">
+                    <div class="row g-4">
+                        <!-- Product 1 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge">Bestseller</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-pump-soap"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Cleanser</div>
+                                    <h6 class="product-title">Rose Petal Gel Cleanser</h6>
+                                    <p class="product-desc">Gentle daily wash with damask rose &amp; glycerin.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star-half-stroke"></i>
+                                        <span>(412)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$24</span>
+                                            <span class="product-price-old">$30</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 2 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge gold">New</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-droplet"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Serum</div>
+                                    <h6 class="product-title">Glow Vitamin C Serum</h6>
+                                    <p class="product-desc">Brightening 15% vitamin C with ferulic acid.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i>
+                                        <span>(289)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$38</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 3 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-spray-can-sparkles"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Mist</div>
+                                    <h6 class="product-title">Hydra Rose Face Mist</h6>
+                                    <p class="product-desc">Refreshing mist with hyaluronic acid &amp; rosewater.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-regular fa-star"></i>
+                                        <span>(156)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$19</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 4 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge">-20%</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-jar"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Moisturizer</div>
+                                    <h6 class="product-title">Velvet Cream Moisturizer</h6>
+                                    <p class="product-desc">Rich ceramide cream for overnight repair.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star-half-stroke"></i>
+                                        <span>(327)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$32</span>
+                                            <span class="product-price-old">$40</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== SLIDE 2 ===== -->
+                <div class="carousel-item">
+                    <div class="row g-4">
+                        <!-- Product 5 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge gold">Limited</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Makeup</div>
+                                    <h6 class="product-title">Luminous Setting Spray</h6>
+                                    <p class="product-desc">12-hour hold with a dewy, lit-from-within finish.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i>
+                                        <span>(198)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$28</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 6 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-eye"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Eye Care</div>
+                                    <h6 class="product-title">Peptide Eye Cream</h6>
+                                    <p class="product-desc">Smooths fine lines &amp; depuffs tired eyes.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star-half-stroke"></i>
+                                        <span>(267)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$34</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 7 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge">Bestseller</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-spa"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Mask</div>
+                                    <h6 class="product-title">Clay Detox Mask</h6>
+                                    <p class="product-desc">Kaolin &amp; charcoal mask for clearer pores.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-regular fa-star"></i>
+                                        <span>(143)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$22</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 8 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-hand-dots"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Body</div>
+                                    <h6 class="product-title">Silk Body Butter</h6>
+                                    <p class="product-desc">Whipped shea &amp; cocoa butter for deep hydration.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i>
+                                        <span>(376)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$26</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== SLIDE 3 ===== -->
+                <div class="carousel-item">
+                    <div class="row g-4">
+                        <!-- Product 9 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge gold">New</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-lips"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Lips</div>
+                                    <h6 class="product-title">Velvet Matte Lipstick</h6>
+                                    <p class="product-desc">Weightless colour in a creamy, matte finish.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star-half-stroke"></i>
+                                        <span>(221)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$21</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 10 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-sun"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Sun Care</div>
+                                    <h6 class="product-title">Invisible SPF 50 Fluid</h6>
+                                    <p class="product-desc">No white cast, weightless broad-spectrum protection.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i>
+                                        <span>(305)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$29</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 11 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <span class="product-badge">-15%</span>
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-brush"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Tools</div>
+                                    <h6 class="product-title">Pro Blending Brush Set</h6>
+                                    <p class="product-desc">6 ultra-soft vegan brushes for a flawless finish.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-regular fa-star"></i>
+                                        <span>(178)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$45</span>
+                                            <span class="product-price-old">$53</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product 12 -->
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="product-card">
+                                <div class="product-img-wrap">
+                                    <button class="wishlist-btn" aria-label="Add to wishlist">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    <i class="fa-solid fa-bottle-water"></i>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-category">Toner</div>
+                                    <h6 class="product-title">PHA Glow Toner</h6>
+                                    <p class="product-desc">Gentle exfoliation for a smoother, brighter complexion.</p>
+                                    <div class="product-rating">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                            class="fa-solid fa-star-half-stroke"></i>
+                                        <span>(254)</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto">
+                                        <div>
+                                            <span class="product-price">$23</span>
+                                        </div>
+                                        <button class="btn btn-brand btn-sm rounded-circle p-2"
+                                            aria-label="Add to cart">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Carousel controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+            <!-- Carousel indicators -->
+            <div class="carousel-indicators position-relative mt-4" style="bottom: 0;">
+                <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="#" class="btn btn-outline-brand rounded-pill px-4 py-2">
+                View all products <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PROMO BANNER
+    ============================================================ -->
+    <section class="container my-5">
+        <div class="promo-banner text-white position-relative">
+            <div class="row align-items-center position-relative" style="z-index: 1;">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill bg-white bg-opacity-15 text-white px-3 py-2 mb-3 fw-normal">
+                        <i class="fa-solid fa-gift me-1 text-gold"></i> Limited time
+                    </span>
+                    <h2 class="fw-bold mb-2">Get 15% off your first order</h2>
+                    <p class="mb-0 opacity-90">
+                        Join the Favyon family and enjoy exclusive offers, early access to new launches,
+                        and skincare tips from our experts.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <a href="#" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-brand">
+                        Claim offer <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         NEWSLETTER
+    ============================================================ -->
+    <section class="container my-5">
+        <div class="newsletter">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="section-eyebrow">Stay in touch</div>
+                    <h3 class="fw-bold mb-2 mt-1">Join our beauty community</h3>
+                    <p class="text-muted small mb-0">
+                        Sign up for skincare tips, exclusive offers, and early access to new launches.
+                        No spam — just the good stuff.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <form class="d-flex flex-column flex-sm-row gap-2" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control flex-grow-1" placeholder="Enter your email address"
+                            required>
+                        <button type="submit" class="btn btn-brand rounded-pill px-4 fw-semibold">
+                            Subscribe <i class="fa-regular fa-paper-plane ms-1"></i>
+                        </button>
+                    </form>
+                    <p class="text-muted mt-2 mb-0" style="font-size: 0.75rem;">
+                        <i class="fa-solid fa-lock me-1"></i> We respect your privacy. Unsubscribe anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <img src="images/logo.png" alt="Favyon" width="140" class="mb-3">
+                    <p class="text-muted small mb-3" style="max-width: 280px;">
+                        Beauty &amp; Skincare | Delivered with Care.<br>
+                        Curated products that celebrate your natural glow.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Pinterest"><i
+                                class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Explore</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Home</a></li>
+                        <li class="mb-2"><a href="#about" class="text-decoration-none text-dark">About</a></li>
+                        <li class="mb-2"><a href="#products" class="text-decoration-none text-dark">Products</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">FAQs</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Shipping &amp; Returns</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Track your order</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Get in touch</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-brand"></i>hello@favyon.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-brand"></i>+1 (555) 012-3456</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-brand"></i>123 Beauty Lane, NY
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(176, 14, 79, 0.12);">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <p class="small text-muted mb-0">© 2025 Favyon. All rights reserved.</p>
+                <div class="d-flex gap-3 small">
+                    <a href="#" class="text-decoration-none text-muted">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    <a href="#" class="text-decoration-none text-muted">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+
+    <!-- Small interactive enhancement: wishlist heart toggle + add-to-cart feedback -->
+    <script>
+        // Wishlist heart toggle
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-regular')) {
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                    this.style.background = '#b00e4f';
+                    this.style.color = '#fff';
+                } else {
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                    this.style.background = '';
+                    this.style.color = '';
+                }
+            });
+        });
+
+        // Simple "added to cart" feedback on plus buttons
+        document.querySelectorAll('.product-card .btn-brand.btn-sm').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const original = this.innerHTML;
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+                this.disabled = true;
+                setTimeout(() => {
+                    this.innerHTML = original;
+                    this.disabled = false;
+                }, 1200);
+            });
+        });
+    </script>
+</body>
+
+</html>

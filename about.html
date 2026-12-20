@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favyon · About</title>
+
+    <!-- Bootstrap 5.3.9 + Font Awesome 6.7.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --favyon-burgundy: #b00e4f;
+            --favyon-burgundy-dark: #8b0a3c;
+            --favyon-pink: #e55b7b;
+            --favyon-pink-soft: #f7d9e0;
+            --favyon-gold: #d4af37;
+            --favyon-cream: #fdf8f5;
+            --favyon-dark: #2c1a1e;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--favyon-cream);
+            color: var(--favyon-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .text-brand {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .text-gold {
+            color: var(--favyon-gold) !important;
+        }
+
+        .bg-brand {
+            background-color: var(--favyon-burgundy) !important;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background-color: white !important;
+            border-top: 4px solid var(--favyon-burgundy) !important;
+            box-shadow: 0 10px 30px -10px rgba(176, 14, 79, 0.15);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar-brand img {
+            height: 52px;
+            width: auto;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--favyon-dark) !important;
+            padding: 0.5rem 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link i {
+            color: var(--favyon-burgundy);
+            margin-right: 6px;
+            width: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .btn-account-main {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 40px 0 0 40px;
+        }
+
+        .btn-account-main:hover {
+            background-color: var(--favyon-burgundy-dark);
+            color: white;
+        }
+
+        .btn-account-split {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 40px 40px 0;
+            padding: 0.45rem 0.75rem;
+            color: white;
+        }
+
+        .btn-account-split:hover {
+            background-color: var(--favyon-burgundy-dark);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: white;
+            border-top: 1px solid rgba(176, 14, 79, 0.12);
+        }
+
+        footer a {
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--favyon-pink-soft);
+            color: var(--favyon-burgundy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--favyon-burgundy);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem 0;
+                border-radius: 0 0 24px 24px;
+                margin-top: 0.5rem;
+                box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.08);
+            }
+
+            .btn-group.mt-2 {
+                margin-top: 0.75rem !important;
+                display: inline-flex;
+            }
+        }
+
+        /* ========== ABOUT PAGE ========== */
+        .page-hero {
+            background: linear-gradient(135deg, #8b0a3c 0%, #b00e4f 50%, #d43b6b 100%);
+            border-radius: 0 0 40px 40px;
+            padding: 4rem 0 4.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: "✦";
+            position: absolute;
+            right: 6%;
+            bottom: 5%;
+            font-size: 11rem;
+            color: rgba(212, 175, 55, 0.12);
+            font-family: serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .page-hero h1 {
+            font-weight: 700;
+            font-size: 3rem;
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--favyon-gold);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .section-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--favyon-pink);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: var(--favyon-dark);
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--favyon-gold);
+            border-radius: 3px;
+            margin: 0.9rem auto 0;
+        }
+
+        .value-card {
+            background: white;
+            border: none;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 12px 30px -12px rgba(176, 14, 79, 0.12);
+            height: 100%;
+            border-bottom: 4px solid transparent;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 40px -16px rgba(176, 14, 79, 0.25);
+            border-bottom-color: var(--favyon-burgundy);
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--favyon-pink-soft);
+            border-radius: 50%;
+            font-size: 1.75rem;
+            color: var(--favyon-burgundy);
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 20px;
+            padding: 1.75rem 1rem;
+            text-align: center;
+            box-shadow: 0 12px 30px -12px rgba(176, 14, 79, 0.12);
+            border-bottom: 3px solid var(--favyon-burgundy);
+            height: 100%;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.3rem;
+            color: var(--favyon-burgundy);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: #7a6a6e;
+            margin-top: 0.5rem;
+        }
+
+        .story-img {
+            border-radius: 28px;
+            background: linear-gradient(145deg, #fceef2, #f8e2e8);
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 24px 45px -18px rgba(176, 14, 79, 0.25);
+        }
+
+        .story-img i {
+            font-size: 6rem;
+            color: var(--favyon-burgundy);
+            opacity: 0.65;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px -12px rgba(176, 14, 79, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            height: 100%;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 45px -18px rgba(176, 14, 79, 0.3);
+        }
+
+        .team-avatar {
+            background: linear-gradient(145deg, #fceef2, #f8e2e8);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-avatar i {
+            font-size: 4rem;
+            color: var(--favyon-burgundy);
+            opacity: 0.7;
+        }
+
+        .team-body {
+            padding: 1.25rem;
+        }
+
+        .cta-banner {
+            background: linear-gradient(120deg, var(--favyon-burgundy), #d43b6b);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent 70%);
+            right: -80px;
+            top: -100px;
+            border-radius: 50%;
+        }
+
+        .btn-brand {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+            color: white;
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus {
+            background-color: var(--favyon-pink);
+            border-color: var(--favyon-pink);
+            color: white;
+        }
+
+        @media (max-width: 575px) {
+            .page-hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .cta-banner {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="images/logo.png" alt="Favyon logo" width="120">
+                <span class="d-none d-md-inline fst-italic small text-brand" style="letter-spacing: 0.5px;">
+                    beauty &amp; skincare
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#favyonNav"
+                aria-controls="favyonNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="favyonNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link"><i class="fa-solid fa-grip"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fa-solid fa-bag-shopping"></i> Cart
+                            <span class="badge rounded-pill bg-brand ms-1">3</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown ms-lg-2">
+                        <div class="btn-group mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-sm btn-account-main">
+                                <i class="fa-solid fa-user-circle me-1"></i> Account
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm btn-account-split dropdown-toggle dropdown-toggle-split"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">Toggle Dropdown</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4">
+                                <li><a class="dropdown-item" href="login.html"><i
+                                            class="fa-regular fa-circle-user me-2"></i>Login</a></li>
+                                <li><a class="dropdown-item" href="register.html"><i
+                                            class="fa-regular fa-pen-to-square me-2"></i>Register</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         ABOUT PAGE CONTENT
+    ============================================================ -->
+
+    <!-- Page hero -->
+    <section class="page-hero text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2 mb-3 fw-normal">
+                        <i class="fa-solid fa-sparkles me-1 text-gold"></i> Our story
+                    </span>
+                    <h1 class="mb-3">About <span class="text-gold">Favyon</span></h1>
+                    <div class="hero-divider"></div>
+                    <p class="lead mb-0" style="max-width: 600px; opacity: 0.92;">
+                        Beauty &amp; skincare, delivered with care. We believe self-care is the
+                        best kind of luxury — and everyone deserves to feel radiant in their own skin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand story -->
+    <section class="container my-5 py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="section-eyebrow">Who we are</div>
+                <h2 class="section-title mt-2 mb-3">A little luxury, made with love</h2>
+                <p class="text-muted mb-3">
+                    Favyon was born from a simple idea: that skincare should feel like a moment of
+                    calm, not a chore. What started as a small collection of hand-picked essentials
+                    has grown into a curated destination for beauty lovers who value quality,
+                    kindness, and transparency.
+                </p>
+                <p class="text-muted mb-4">
+                    Every product in our range is chosen with intention — gentle formulas,
+                    effective ingredients, and packaging that respects the planet. We work closely
+                    with brands that share our values, so you can shop with confidence and a
+                    little bit of joy.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="products.html" class="btn btn-brand rounded-pill px-4 py-2 fw-semibold">
+                        <i class="fa-solid fa-bag-shopping me-2"></i>Shop the collection
+                    </a>
+                    <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2">
+                        <i class="fa-regular fa-heart me-2"></i>Our values
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="story-img">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="container my-5">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-box">
+                    <div class="stat-number">12k+</div>
+                    <div class="stat-label">Happy customers</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-box">
+                    <div class="stat-number">4.9★</div>
+                    <div class="stat-label">Average rating</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Cruelty-free</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-box">
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label">Fast dispatch</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <div class="section-eyebrow">What we stand for</div>
+            <h2 class="section-title mt-2">Our values</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card text-center">
+                    <div class="value-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <h5 class="fw-semibold">Clean &amp; Kind</h5>
+                    <p class="text-muted small mb-0">
+                        Dermatologist-tested formulas with gentle botanicals — free from harsh
+                        sulfates and parabens, and never tested on animals.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card text-center">
+                    <div class="value-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h5 class="fw-semibold">Delivered with Care</h5>
+                    <p class="text-muted small mb-0">
+                        Carbon-neutral shipping, recyclable packaging, and a handwritten note in
+                        every parcel — because the little things matter.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card text-center">
+                    <div class="value-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h5 class="fw-semibold">Luxury, Redefined</h5>
+                    <p class="text-muted small mb-0">
+                        High-performance ingredients, refined textures, and timeless elegance — at
+                        a price that feels fair for everyone.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <div class="section-eyebrow">The people behind Favyon</div>
+            <h2 class="section-title mt-2">Meet the team</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="team-body">
+                        <h6 class="fw-bold mb-1">Asad Mukhtar</h6>
+                        <div class="small text-brand fw-medium mb-2">Founder &amp; CEO</div>
+                        <p class="text-muted small mb-0">Beauty enthusiast with a vision for kinder skincare.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="team-body">
+                        <h6 class="fw-bold mb-1">Dr. Ayesha Khan</h6>
+                        <div class="small text-brand fw-medium mb-2">Head of Formulation</div>
+                        <p class="text-muted small mb-0">Dermatologist ensuring every product is skin-safe.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div class="team-body">
+                        <h6 class="fw-bold mb-1">Maya Raza</h6>
+                        <div class="small text-brand fw-medium mb-2">Creative Director</div>
+                        <p class="text-muted small mb-0">Designs the look, feel, and unboxing experience.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fa-solid fa-user-visor"></i>
+                    </div>
+                    <div class="team-body">
+                        <h6 class="fw-bold mb-1">Sara Ali</h6>
+                        <div class="small text-brand fw-medium mb-2">Customer Care Lead</div>
+                        <p class="text-muted small mb-0">Makes sure every question gets a warm, quick answer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container my-5">
+        <div class="cta-banner text-white position-relative">
+            <div class="row align-items-center position-relative" style="z-index: 1;">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-2">Ready to glow with us?</h2>
+                    <p class="mb-0 opacity-90">
+                        Explore our curated collection and find the products that love your skin
+                        back.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <a href="products.html" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-brand">
+                        Shop now <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <img src="images/logo.png" alt="Favyon" width="140" class="mb-3">
+                    <p class="text-muted small mb-3" style="max-width: 280px;">
+                        Beauty &amp; Skincare | Delivered with Care.<br>
+                        Curated products that celebrate your natural glow.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Pinterest"><i
+                                class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Explore</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Home</a></li>
+                        <li class="mb-2"><a href="#about" class="text-decoration-none text-dark">About</a></li>
+                        <li class="mb-2"><a href="#products" class="text-decoration-none text-dark">Products</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">FAQs</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Shipping &amp; Returns</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Track your order</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Get in touch</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-brand"></i>hello@favyon.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-brand"></i>+1 (555) 012-3456</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-brand"></i>123 Beauty Lane, NY
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(176, 14, 79, 0.12);">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <p class="small text-muted mb-0">© 2025 Favyon. All rights reserved.</p>
+                <div class="d-flex gap-3 small">
+                    <a href="#" class="text-decoration-none text-muted">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    <a href="#" class="text-decoration-none text-muted">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

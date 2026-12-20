@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favyon · Login</title>
+
+    <!-- Bootstrap 5.3.9 + Font Awesome 6.7.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --favyon-burgundy: #b00e4f;
+            --favyon-burgundy-dark: #8b0a3c;
+            --favyon-pink: #e55b7b;
+            --favyon-pink-soft: #f7d9e0;
+            --favyon-gold: #d4af37;
+            --favyon-cream: #fdf8f5;
+            --favyon-dark: #2c1a1e;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--favyon-cream);
+            color: var(--favyon-dark);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .text-brand {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .text-gold {
+            color: var(--favyon-gold) !important;
+        }
+
+        .bg-brand {
+            background-color: var(--favyon-burgundy) !important;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background-color: white !important;
+            border-top: 4px solid var(--favyon-burgundy) !important;
+            box-shadow: 0 10px 30px -10px rgba(176, 14, 79, 0.15);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar-brand img {
+            height: 52px;
+            width: auto;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--favyon-dark) !important;
+            padding: 0.5rem 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link i {
+            color: var(--favyon-burgundy);
+            margin-right: 6px;
+            width: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .btn-account-main {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 40px 0 0 40px;
+        }
+
+        .btn-account-main:hover {
+            background-color: var(--favyon-burgundy-dark);
+            color: white;
+        }
+
+        .btn-account-split {
+            background-color: var(--favyon-burgundy);
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 40px 40px 0;
+            padding: 0.45rem 0.75rem;
+            color: white;
+        }
+
+        .btn-account-split:hover {
+            background-color: var(--favyon-burgundy-dark);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: white;
+            border-top: 1px solid rgba(176, 14, 79, 0.12);
+        }
+
+        footer a {
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--favyon-burgundy) !important;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--favyon-pink-soft);
+            color: var(--favyon-burgundy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--favyon-burgundy);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem 0;
+                border-radius: 0 0 24px 24px;
+                margin-top: 0.5rem;
+                box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.08);
+            }
+
+            .btn-group.mt-2 {
+                margin-top: 0.75rem !important;
+                display: inline-flex;
+            }
+        }
+
+        /* ========== LOGIN PAGE ========== */
+        .auth-section {
+            padding: 3.5rem 0 4rem;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 28px;
+            border: 1px solid rgba(176, 14, 79, 0.08);
+            box-shadow: 0 24px 50px -18px rgba(176, 14, 79, 0.25);
+            overflow: hidden;
+        }
+
+        .auth-visual {
+            background: linear-gradient(135deg, #8b0a3c 0%, #b00e4f 50%, #d43b6b 100%);
+            color: white;
+            padding: 3rem 2.25rem;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-visual::after {
+            content: "✦";
+            position: absolute;
+            right: 8%;
+            bottom: 5%;
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.14);
+            font-family: serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .auth-visual h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            line-height: 1.15;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-visual p {
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-divider {
+            width: 64px;
+            height: 4px;
+            background: var(--favyon-gold);
+            border-radius: 4px;
+            margin: 1.1rem 0;
+        }
+
+        .auth-form {
+            padding: 2.5rem 2.25rem;
+        }
+
+        .auth-form h3 {
+            font-weight: 700;
+            font-size: 1.7rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .auth-form .subtitle {
+            color: #7a6a6e;
+            font-size: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--favyon-dark);
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap .form-control {
+            border-radius: 14px;
+            border: 1.5px solid #e8dce0;
+            padding: 0.75rem 1rem 0.75rem 2.7rem;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-icon-wrap .form-control:focus {
+            border-color: var(--favyon-burgundy);
+            box-shadow: 0 0 0 3px rgba(176, 14, 79, 0.1);
+        }
+
+        .input-icon-wrap .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--favyon-pink);
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #b0a0a4;
+            font-size: 0.95rem;
+            padding: 0.25rem;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: var(--favyon-burgundy);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--favyon-burgundy);
+            box-shadow: 0 0 0 0.2rem rgba(176, 14, 79, 0.15);
+        }
+
+        .forgot-link {
+            font-size: 0.85rem;
+            color: var(--favyon-burgundy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            color: var(--favyon-pink);
+        }
+
+        .btn-brand {
+            background-color: var(--favyon-burgundy);
+            border-color: var(--favyon-burgundy);
+            color: white;
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus {
+            background-color: var(--favyon-pink);
+            border-color: var(--favyon-pink);
+            color: white;
+        }
+
+        .divider-text {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #b0a0a4;
+            font-size: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .divider-text::before,
+        .divider-text::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(176, 14, 79, 0.12);
+        }
+
+        .social-btn {
+            border: 1.5px solid #e8dce0;
+            background: white;
+            border-radius: 14px;
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--favyon-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .social-btn:hover {
+            border-color: var(--favyon-burgundy);
+            color: var(--favyon-burgundy);
+            background: #fefafb;
+        }
+
+        .register-prompt {
+            text-align: center;
+            font-size: 0.88rem;
+            color: #7a6a6e;
+            margin-top: 1.5rem;
+        }
+
+        .register-prompt a {
+            color: var(--favyon-burgundy);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-prompt a:hover {
+            color: var(--favyon-pink);
+        }
+
+        @media (max-width: 991px) {
+            .auth-visual {
+                padding: 2.25rem 1.75rem;
+            }
+
+            .auth-visual h2 {
+                font-size: 1.6rem;
+            }
+
+            .auth-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+         NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="images/logo.png" alt="Favyon logo" width="120">
+                <span class="d-none d-md-inline fst-italic small text-brand" style="letter-spacing: 0.5px;">
+                    beauty &amp; skincare
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#favyonNav"
+                aria-controls="favyonNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="favyonNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link"><i class="fa-solid fa-grip"></i> Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fa-solid fa-bag-shopping"></i> Cart
+                            <span class="badge rounded-pill bg-brand ms-1">3</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown ms-lg-2">
+                        <div class="btn-group mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-sm btn-account-main">
+                                <i class="fa-solid fa-user-circle me-1"></i> Account
+                            </button>
+                            <button type="button"
+                                class="btn btn-sm btn-account-split dropdown-toggle dropdown-toggle-split"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="visually-hidden">Toggle Dropdown</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4">
+                                <li><a class="dropdown-item" href="login.html"><i
+                                            class="fa-regular fa-circle-user me-2"></i>Login</a></li>
+                                <li><a class="dropdown-item" href="register.html"><i
+                                            class="fa-regular fa-pen-to-square me-2"></i>Register</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         LOGIN PAGE CONTENT
+    ============================================================ -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="auth-card">
+                        <div class="row g-0">
+
+                            <!-- Visual side -->
+                            <div class="col-lg-5">
+                                <div class="auth-visual">
+                                    <span
+                                        class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2 mb-3 fw-normal align-self-start">
+                                        <i class="fa-solid fa-sparkles me-1 text-gold"></i> Welcome back
+                                    </span>
+                                    <h2>Your glow<br>starts here.</h2>
+                                    <div class="hero-divider"></div>
+                                    <p class="mb-0">
+                                        Sign in to access your orders, wishlist, and exclusive offers
+                                        crafted just for you.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Form side -->
+                            <div class="col-lg-7">
+                                <div class="auth-form">
+                                    <h3>Sign in</h3>
+                                    <p class="subtitle">Enter your details to continue to Favyon.</p>
+
+                                    <form id="loginForm" novalidate>
+                                        <!-- Email -->
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email address</label>
+                                            <div class="input-icon-wrap">
+                                                <i class="fa-regular fa-envelope input-icon"></i>
+                                                <input type="email" class="form-control" id="email"
+                                                    placeholder="you@example.com" required>
+                                            </div>
+                                            <div class="invalid-feedback" id="emailError">
+                                                Please enter a valid email address.
+                                            </div>
+                                        </div>
+
+                                        <!-- Password -->
+                                        <div class="mb-2">
+                                            <label for="password" class="form-label">Password</label>
+                                            <div class="input-icon-wrap">
+                                                <i class="fa-solid fa-lock input-icon"></i>
+                                                <input type="password" class="form-control" id="password"
+                                                    placeholder="Enter your password" required minlength="6">
+                                                <button type="button" class="toggle-password" id="togglePassword"
+                                                    aria-label="Show password">
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <div class="invalid-feedback" id="passwordError">
+                                                Password must be at least 6 characters.
+                                            </div>
+                                        </div>
+
+                                        <!-- Remember + Forgot -->
+                                        <div class="d-flex justify-content-between align-items-center mb-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="remember">
+                                                <label class="form-check-label small" for="remember">
+                                                    Remember me
+                                                </label>
+                                            </div>
+                                            <a href="#" class="forgot-link">Forgot password?</a>
+                                        </div>
+
+                                        <!-- Submit -->
+                                        <button type="submit" class="btn btn-brand w-100 rounded-pill py-2 fw-semibold">
+                                            <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Sign in
+                                        </button>
+                                    </form>
+
+                                    <!-- Divider -->
+                                    <div class="divider-text">or continue with</div>
+
+                                    <!-- Social logins -->
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <a href="#" class="social-btn">
+                                                <i class="fa-brands fa-google"></i> Google
+                                            </a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="#" class="social-btn">
+                                                <i class="fa-brands fa-facebook-f"></i> Facebook
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Register prompt -->
+                                    <p class="register-prompt">
+                                        New to Favyon? <a href="register.html">Create an account</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <img src="images/logo.png" alt="Favyon" width="140" class="mb-3">
+                    <p class="text-muted small mb-3" style="max-width: 280px;">
+                        Beauty &amp; Skincare | Delivered with Care.<br>
+                        Curated products that celebrate your natural glow.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Pinterest"><i
+                                class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Explore</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Home</a></li>
+                        <li class="mb-2"><a href="#about" class="text-decoration-none text-dark">About</a></li>
+                        <li class="mb-2"><a href="#products" class="text-decoration-none text-dark">Products</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">FAQs</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Shipping &amp; Returns</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Track your order</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">Get in touch</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-brand"></i>hello@favyon.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-brand"></i>+1 (555) 012-3456</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-brand"></i>123 Beauty Lane, NY
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(176, 14, 79, 0.12);">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <p class="small text-muted mb-0">© 2025 Favyon. All rights reserved.</p>
+                <div class="d-flex gap-3 small">
+                    <a href="#" class="text-decoration-none text-muted">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-muted">Terms of Service</a>
+                    <a href="#" class="text-decoration-none text-muted">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+
+    <!-- Login page interactions -->
+    <script>
+        (function () {
+            const form = document.getElementById('loginForm');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const togglePassword = document.getElementById('togglePassword');
+
+            // Show / hide password
+            togglePassword.addEventListener('click', function () {
+                const icon = this.querySelector('i');
+                if (password.type === 'password') {
+                    password.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    password.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+
+            // Simple validation
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                let valid = true;
+
+                // Email check
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value.trim())) {
+                    email.classList.add('is-invalid');
+                    emailError.style.display = 'block';
+                    valid = false;
+                } else {
+                    email.classList.remove('is-invalid');
+                    emailError.style.display = 'none';
+                }
+
+                // Password check
+                if (password.value.length < 6) {
+                    password.classList.add('is-invalid');
+                    passwordError.style.display = 'block';
+                    valid = false;
+                } else {
+                    password.classList.remove('is-invalid');
+                    passwordError.style.display = 'none';
+                }
+
+                if (valid) {
+                    // Demo only – replace with real auth
+                    const btn = form.querySelector('button[type="submit"]');
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Signing in...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerHTML = '<i class="fa-solid fa-check me-2"></i>Signed in!';
+                        setTimeout(() => {
+                            btn.innerHTML = original;
+                            btn.disabled = false;
+                        }, 1200);
+                    }, 900);
+                }
+            });
+
+            // Clear invalid state on input
+            email.addEventListener('input', () => {
+                email.classList.remove('is-invalid');
+                emailError.style.display = 'none';
+            });
+            password.addEventListener('input', () => {
+                password.classList.remove('is-invalid');
+                passwordError.style.display = 'none';
+            });
+        })();
+    </script>
+</body>
+
+</html>
